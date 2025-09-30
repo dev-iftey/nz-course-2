@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play 101 - Neufeld Institute Course</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8f9fa; /* A very light gray background */
+        }
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('kids_playing_with_water-wallpaper-1920x1080(1).jpg') no-repeat center center/cover;
+            position: relative;
+        }
+        .wave-divider {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        .wave-divider svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 120px;
+        }
+        .wave-divider .shape-fill {
+            fill: #f8f9fa;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+        .card-wellington { border-color: #f59e0b; } /* Amber-500 */
+        .card-nelson { border-color: #ef4444; } /* Red-500 */
+
+        .btn-primary {
+            background-image: linear-gradient(to right, #3b82f6, #6366f1);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(99, 102, 241, 0.75);
+        }
+        .btn-primary:hover {
+            background-position: 100% 0;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px 0 rgba(99, 102, 241, 0.5);
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.75rem;
+            font-weight: 800;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-image: linear-gradient(to right, #3b82f6, #6366f1);
+            border-radius: 2px;
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translatey(0px); }
+            50% { transform: translatey(-20px); }
+            100% { transform: translatey(0px); }
+        }
+        /* Swiper Styles */
+        .swiper-container {
+            width: 100%;
+            height: 550px;
+        }
+        .swiper-button-next::after, .swiper-button-prev::after {
+            font-size: 2rem !important;
+            font-weight: 800;
+            color: white;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+        }
+        .swiper-pagination-bullet-active {
+            background-color: white !important;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-3xl font-extrabold text-gray-800">
+                <i class="fas fa-puzzle-piece text-blue-500"></i> Play <span class="text-indigo-500">101</span>
+            </div>
+            <div>
+                <a href="#courses" class="text-gray-600 hover:text-blue-500 mx-3 font-semibold">Courses</a>
+                <a href="#about" class="text-gray-600 hover:text-blue-500 mx-3 font-semibold">About</a>
+                <a href="#contact" class="bg-blue-500 text-white py-2 px-5 rounded-full hover:bg-indigo-500 transition-colors font-bold shadow-md">Register Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero text-center pt-24 pb-48">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 fade-in tracking-tight">Discover the Power of Play</h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-3xl mx-auto fade-in" style="transition-delay: 200ms;">A transformative course for parents, educators, and professionals based on the Neufeld Institute's developmental science approach.</p>
+            <a href="#courses" class="btn-primary text-white font-bold py-4 px-10 rounded-full text-lg fade-in" style="transition-delay: 400ms;">View Course Dates</a>
+        </div>
+        <div class="wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,23.5V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-16 -mt-20">
+        
+        <!-- Courses Section -->
+        <section id="courses" class="mb-24">
+            <h2 class="section-title text-4xl text-center mb-16 fade-in">Upcoming Courses</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Wellington Course Card -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden fade-in card-wellington" style="transition-delay: 200ms;">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 text-center mb-6">Play 101 - Wellington</h3>
+                        <p class="text-gray-600 mb-4 text-lg"><i class="fas fa-calendar-alt text-amber-500 mr-3"></i><strong>Date:</strong> Wednesday, 15 October 2025</p>
+                        <p class="text-gray-600 mb-4 text-lg"><i class="fas fa-clock text-amber-500 mr-3"></i><strong>Time:</strong> 9:00 am - 4:00 pm</p>
+                        <p class="text-gray-600 mb-8 text-lg"><i class="fas fa-map-marker-alt text-amber-500 mr-3"></i><strong>Venue:</strong> To Be Advised, Wellington</p>
+                        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg mb-8">
+                            <p class="font-bold text-amber-800">Early bird: $200 <span class="text-sm font-normal">(before 30/09/25)</span></p>
+                            <p class="font-bold text-gray-700">General: $240</p>
+                        </div>
+                        <button class="w-full btn-primary text-white font-bold py-3 px-6 rounded-full text-lg">Register for Wellington</button>
+                    </div>
+                </div>
+
+                <!-- Nelson Course Card -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden fade-in card-nelson" style="transition-delay: 400ms;">
+                    <div class="p-8">
+                         <h3 class="text-2xl font-bold text-gray-800 text-center mb-6">Play 101 - Nelson</h3>
+                        <p class="text-gray-600 mb-4 text-lg"><i class="fas fa-calendar-alt text-red-500 mr-3"></i><strong>Date:</strong> Friday, 14 November 2025</p>
+                        <p class="text-gray-600 mb-4 text-lg"><i class="fas fa-clock text-red-500 mr-3"></i><strong>Time:</strong> 9:00 am - 4:00 pm</p>
+                        <p class="text-gray-600 mb-8 text-lg"><i class="fas fa-map-marker-alt text-red-500 mr-3"></i><strong>Venue:</strong> To Be Advised, Nelson</p>
+                        <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg mb-8">
+                            <p class="font-bold text-red-800">Early bird: $200 <span class="text-sm font-normal">(before 31/10/25)</span></p>
+                            <p class="font-bold text-gray-700">General: $240</p>
+                        </div>
+                        <button class="w-full btn-primary text-white font-bold py-3 px-6 rounded-full text-lg">Register for Nelson</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Details Section -->
+        <section id="details" class="mb-24">
+             <h2 class="section-title text-4xl text-center mb-16 fade-in">What You'll Learn</h2>
+             <div class="bg-white rounded-xl shadow-lg p-8 md:p-12">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="fade-in">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6">Core Topics:</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start"><i class="fas fa-lightbulb text-blue-500 mt-1 mr-4 text-xl"></i><span><strong>The ESSENCE of Play:</strong> Uncover the six characteristics of true play.</span></li>
+                            <li class="flex items-start"><i class="fas fa-seedling text-blue-500 mt-1 mr-4 text-xl"></i><span><strong>The NATURE of Play:</strong> Learn ten fundamental truths about play.</span></li>
+                            <li class="flex items-start"><i class="fas fa-bullseye text-blue-500 mt-1 mr-4 text-xl"></i><span><strong>The PURPOSE of Play:</strong> Explore a dozen reasons why play is essential.</span></li>
+                            <li class="flex items-start"><i class="fas fa-home text-blue-500 mt-1 mr-4 text-xl"></i><span><strong>Creating a CULTURE of Play:</strong> Set the stage for play to flourish.</span></li>
+                        </ul>
+                    </div>
+                    <div class="fade-in" style="transition-delay: 200ms;">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6">Workshop Format:</h4>
+                         <ul class="space-y-4">
+                            <li class="flex items-start"><i class="fas fa-film text-indigo-500 mt-1 mr-4 text-xl"></i><span>Video lectures by the renowned Dr. Gordon Neufeld.</span></li>
+                            <li class="flex items-start"><i class="fas fa-comments text-indigo-500 mt-1 mr-4 text-xl"></i><span>Live facilitation & discussion with Sandy Hitchens.</span></li>
+                            <li class="flex items-start"><i class="fas fa-cogs text-indigo-500 mt-1 mr-4 text-xl"></i><span>Hands-on activities and group collaboration.</span></li>
+                            <li class="flex items-start"><i class="fas fa-coffee text-indigo-500 mt-1 mr-4 text-xl"></i><span>Fully catered with lunch, morning and afternoon tea.</span></li>
+                        </ul>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <!-- Image Carousel Section -->
+        <section id="gallery" class="mb-24">
+            <h2 class="section-title text-4xl text-center mb-16 fade-in">Moments of Discovery</h2>
+            <div class="swiper-container mySwiper rounded-xl shadow-lg fade-in">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide">
+                        <img src="https://media.istockphoto.com/id/1330641849/photo/female-math-teacher-in-school.jpg?s=612x612&w=0&k=20&c=qqqo-pRJBrE5ItkCljXOVfRSSpLnMa0hVrbhy-ZoydU=" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1519340333755-56e9c588a879?q=80&w=2070&auto=format&fit=crop" alt="Children painting" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1488741824249-93a3c9a8e974?q=80&w=2070&auto=format&fit=crop" alt="Child reading a book" class="w-full h-full object-cover">
+                    </div>
+                     <!-- Slide 4 -->
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1516627145405-548a0a85d263?q=80&w=2070&auto=format&fit=crop" alt="Children playing outdoors" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- Add Pagination -->
+                <div class="swiper-pagination"></div>
+                <!-- Add Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+
+        <!-- About the Instructor -->
+        <section id="about" class="bg-gradient-to-r from-gray-800 to-gray-900 text-white rounded-xl shadow-lg p-8 md:p-12 mb-24 overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3 text-center fade-in">
+                    <img src="https://i.ibb.co/b3x0n7B/sandy-hitchens.png" alt="Sandy Hitchens" class="rounded-full w-52 h-52 mx-auto shadow-2xl floating border-4 border-indigo-400">
+                </div>
+                <div class="md:w-2/3 fade-in" style="transition-delay: 200ms;">
+                    <h2 class="text-3xl font-bold mb-2">Meet Your Facilitator</h2>
+                    <h3 class="text-2xl font-semibold text-indigo-400 mb-4">Sandy Hitchens</h3>
+                    <p class="text-gray-300 mb-4 text-lg">Sandy is a counsellor and supervisor specializing in a relational and developmental science approach to working with children and parents. As a Neufeld Faculty member, she is passionate about translating profound developmental theory into practical, everyday application.</p>
+                    <div class="flex justify-end opacity-80">
+                         <img src="https://i.ibb.co/3cY0Jq3/doors-of-hope-logo.png" alt="Doors of Hope Logo" class="h-16">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials -->
+        <section id="testimonials" class="mb-24">
+            <h2 class="section-title text-4xl text-center mb-16 fade-in">Why People Love This Course</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card bg-white p-8 rounded-xl shadow-lg fade-in">
+                    <div class="text-blue-500 text-3xl mb-4"><i class="fas fa-quote-left"></i></div>
+                    <p class="text-gray-600 italic mb-4">"A complete game-changer. The way I see play in my classroom has been fundamentally transformed."</p>
+                    <p class="font-bold text-right text-gray-800">- Early Childhood Educator</p>
+                </div>
+                <div class="card bg-white p-8 rounded-xl shadow-lg fade-in" style="transition-delay: 200ms;">
+                    <div class="text-blue-500 text-3xl mb-4"><i class="fas fa-quote-left"></i></div>
+                    <p class="text-gray-600 italic mb-4">"So much more than I expected. The insights were relevant not just for my kids, but for myself too!"</p>
+                    <p class="font-bold text-right text-gray-800">- Parent & Attendee</p>
+                </div>
+                 <div class="card bg-white p-8 rounded-xl shadow-lg fade-in" style="transition-delay: 400ms;">
+                    <div class="text-blue-500 text-3xl mb-4"><i class="fas fa-quote-left"></i></div>
+                    <p class="text-gray-600 italic mb-4">"This is essential training for anyone in the field. The concepts are profound and deeply practical."</p>
+                    <p class="font-bold text-right text-gray-800">- Social Worker</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact/Registration Form -->
+        <section id="contact" class="bg-white rounded-xl shadow-lg p-8 md:p-12">
+             <h2 class="section-title text-4xl text-center mb-12 fade-in">Secure Your Spot!</h2>
+             <form class="max-w-xl mx-auto fade-in">
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                     <input type="text" placeholder="Full Name" class="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 text-lg">
+                     <input type="email" placeholder="Email Address" class="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 text-lg">
+                 </div>
+                 <div class="mb-6">
+                     <select class="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 text-lg text-gray-500">
+                         <option disabled selected>Select a Course Location</option>
+                         <option value="wellington">Wellington - 15 October 2025</option>
+                         <option value="nelson">Nelson - 14 November 2025</option>
+                     </select>
+                 </div>
+                 <div class="mb-6">
+                    <textarea placeholder="Your Message (Optional)" rows="4" class="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 text-lg"></textarea>
+                 </div>
+                 <div class="text-center">
+                    <button type="submit" class="btn-primary text-white font-bold py-4 px-12 rounded-full text-lg">Submit Inquiry</button>
+                 </div>
+             </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-24">
+        <div class="container mx-auto px-6 py-10 text-center">
+            <p class="text-lg">&copy; 2025 Play 101 Courses. All Rights Reserved.</p>
+            <p class="text-gray-400">In association with Doors of Hope & The Neufeld Institute.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade-in animation on scroll
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -75px 0px"
+        };
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // Initialize Swiper
+        var swiper = new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+    </script>
+</body>
+</html>
+
